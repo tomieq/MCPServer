@@ -7,6 +7,7 @@
 
 import Swifter
 import Logger
+import MCPServer
 
 enum RandomCommand: String, Codable {
     case get_random_number

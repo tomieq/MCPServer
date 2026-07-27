@@ -6,10 +6,10 @@
 //
 import Foundation
 
-struct ToolResult: Codable {
+public struct ToolResult: Codable {
     let content: [Content]
     
-    init(_ values: [String]) {
+    public init(_ values: [String]) {
         self.content = values.map { Content(type: "text", text: $0) }
     }
     struct Content: Codable {

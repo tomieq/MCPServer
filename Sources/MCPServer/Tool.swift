@@ -7,24 +7,29 @@ struct Tool: Codable {
 }
 
 
-struct ToolParameter: Codable {
+public struct ToolParameter: Codable {
     let type: ValueType // usually .object and empty properties
     let properties: [String: Property] // pair name and type
     let required: [String] // required property names
 
-    struct Property: Codable {
+    public struct Property: Codable {
         let type: ValueType
         let description: String
+        
+        public init(type: ValueType, description: String) {
+            self.type = type
+            self.description = description
+        }
     }
     
-    init(type: ValueType = .object, properties: [String : Property], required: [String]) {
+    public init(type: ValueType = .object, properties: [String : Property], required: [String]) {
         self.type = type
         self.properties = properties
         self.required = required
     }
 }
 
-enum ValueType: String, Codable {
+public enum ValueType: String, Codable {
     case string
     case integer
     case number // default for Double

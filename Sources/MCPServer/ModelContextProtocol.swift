@@ -14,14 +14,17 @@ enum MCPCallError: Error {
 }
 class ModelContextProtocol {
     private let logger = Logger(ModelContextProtocol.self)
-    let engines: [Engine] = [
-        PetEngine(),
-        RandomEngine()
-    ]
+    private let serverName: String
+    let engines: [Engine]
     
+    init(config: MCPServerConfig) {
+        self.serverName = config.serverName
+        self.engines = config.engines
+    }
+
     func initialize(id: Int) -> MCPResponse<Initialize> {
         let dto = Initialize(protocolVersion: "2025-03-26",
-                             serverInfo: .init(name: "SwiftMCP",
+                             serverInfo: .init(name: serverName,
                                                version: "1.0.0"),
                              capabilities: .init(tools: .init(listChanged: false)),
                              instructions: engines.map { $0.instructions }.joined(separator: "\n")

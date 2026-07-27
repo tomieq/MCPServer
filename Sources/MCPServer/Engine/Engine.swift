@@ -6,7 +6,7 @@
 //
 import Swifter
 
-protocol Engine {
+public protocol Engine {
     var instructions: String { get }
     var tools: [ToolsList.Schema] { get }
     func canHandle(_ command: String) -> Bool

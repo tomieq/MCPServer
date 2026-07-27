@@ -6,28 +6,28 @@
 //
 import Foundation
 
-struct ToolsList: Codable {
+public struct ToolsList: Codable {
     let tools: [Schema]
     
-    struct Schema: Codable {
+    public struct Schema: Codable {
         let name: String
         let description: String
         let inputSchema: ToolParameter
         
-        init(_ name: String, description: String, inputSchema: ToolParameter) {
+        public init(_ name: String, description: String, inputSchema: ToolParameter) {
             self.name = name
             self.description = description
             self.inputSchema = inputSchema
         }
         
-        init(_ name: CustomStringConvertible, description: String, inputSchema: ToolParameter) {
+        public init(_ name: CustomStringConvertible, description: String, inputSchema: ToolParameter) {
             self.name = name.description
             self.description = description
             self.inputSchema = inputSchema
         }
     }
     
-    init(_ tools: [Schema]) {
+    public init(_ tools: [Schema]) {
         self.tools = tools
     }
 }

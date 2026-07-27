@@ -6,6 +6,7 @@
 //
 import Swifter
 import Logger
+import MCPServer
 
 enum PetCommand: String, Codable {
     case get_pets

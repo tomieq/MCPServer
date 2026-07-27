@@ -5,6 +5,11 @@ import PackageDescription
 
 let package = Package(
     name: "MCPServer",
+    products: [
+        .library(
+            name: "MCPServer",
+            targets: ["MCPServer"])
+    ],
     dependencies: [
         .package(url: "https://github.com/tomieq/swifter.git", .upToNextMajor(from: "3.1.1")),
         .package(url: "https://github.com/tomieq/Logger.git", .upToNextMajor(from: "1.1.0")),
@@ -13,12 +18,18 @@ let package = Package(
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
-        .executableTarget(
+        .target(
             name: "MCPServer",
             dependencies: [
                 .product(name: "Swifter", package: "Swifter"),
                 .product(name: "Logger", package: "Logger"),
                 .product(name: "SwiftExtensions", package: "SwiftExtensions")
+            ]
+        ),
+        .executableTarget(
+            name: "Sample",
+            dependencies: [
+                .target(name: "MCPServer")
             ]
         ),
     ],
