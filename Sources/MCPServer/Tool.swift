@@ -14,17 +14,28 @@ public struct ToolParameter: Codable {
 
     public struct Property: Codable {
         let type: ValueType
+        let items: ArrayType?
         let description: String
         let enumValues: [String]?
         
+        public struct ArrayType: Codable {
+            let type: ValueType
+            
+            public init(type: ValueType) {
+                self.type = type
+            }
+        }
+
         enum CodingKeys: String, CodingKey {
             case type
+            case items
             case description
             case enumValues = "enum"
         }
         
-        public init(type: ValueType, description: String, enumValues: [String]? = nil) {
+        public init(type: ValueType, items: ArrayType? = nil, description: String, enumValues: [String]? = nil) {
             self.type = type
+            self.items = items
             self.description = description
             self.enumValues = enumValues
         }
