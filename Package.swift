@@ -32,6 +32,10 @@ let package = Package(
                 .target(name: "MCPServer")
             ]
         ),
+        .testTarget(
+            name: "MCPServerTests",
+            dependencies: ["MCPServer"]
+        ),
     ],
     swiftLanguageModes: [.v5]
 )
