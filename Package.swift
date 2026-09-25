@@ -5,13 +5,16 @@ import PackageDescription
 
 let package = Package(
     name: "MCPServer",
+    platforms: [
+        .macOS(.v10_15)
+    ],
     products: [
         .library(
             name: "MCPServer",
             targets: ["MCPServer"])
     ],
     dependencies: [
-        .package(url: "https://github.com/tomieq/swifter.git", .upToNextMajor(from: "3.1.1")),
+        .package(url: "https://github.com/tomieq/swifter.git", .upToNextMajor(from: "4.0.0")),
         .package(url: "https://github.com/tomieq/Logger.git", .upToNextMajor(from: "1.1.0")),
         .package(url: "https://github.com/tomieq/SwiftExtensions", .upToNextMajor(from: "2.0.0"))
     ],
