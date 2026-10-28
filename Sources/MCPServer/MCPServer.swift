@@ -44,7 +44,7 @@ public final class MCPServer {
             case "tools/call":
                 let response = try mcp.call(id: command.id.or(0),
                                             name: command.params?.name ?? "",
-                                            body: request.body,
+                                            request: request,
                 )
                 logger.d(response.json ?? "nil")
                 return .ok(.json(response))

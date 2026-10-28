@@ -48,7 +48,7 @@ class PetEngine: Engine {
              )
        ]
     
-    func call(_ command: String, body: HttpRequestBody) throws -> ToolResult {
+    func call(_ command: String, request: HttpRequest) throws -> ToolResult {
         guard let command = self.command(for: command) else {
             return ToolResult([])
         }
@@ -72,7 +72,7 @@ class PetEngine: Engine {
             struct Pet: Codable {
                 let petID: Int
             }
-            let command: Command<Pet> = try body.decode()
+            let command: Command<Pet> = try request.body.decode()
             guard let petID = command.params?.arguments?.petID else {
                 logger.e("Missing petID")
                 dto = ToolResult([])

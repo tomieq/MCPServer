@@ -41,7 +41,7 @@ class RandomEngine: Engine {
              )
        ]
     
-    func call(_ command: String, body: HttpRequestBody) throws -> ToolResult {
+    func call(_ command: String, request: HttpRequest) throws -> ToolResult {
         guard let command = self.command(for: command) else {
             return ToolResult([])
         }

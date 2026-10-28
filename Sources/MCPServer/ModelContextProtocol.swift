@@ -36,10 +36,10 @@ class ModelContextProtocol {
         return MCPResponse(id: id, ToolsList(engines.flatMap { $0.tools }))
     }
     
-    func call(id: Int, name: String, body: HttpRequestBody) throws -> MCPResponse<ToolResult> {
+    func call(id: Int, name: String, request: HttpRequest) throws -> MCPResponse<ToolResult> {
         guard let engine = (engines.first{ $0.canHandle(name) }) else {
             throw MCPCallError.toolNotFound
         }
-        return MCPResponse(id: id, try engine.call(name, body: body))
+        return MCPResponse(id: id, try engine.call(name, request: request))
     }
 }
