@@ -13,9 +13,9 @@ public final class MCPServer {
         self.server = server ?? HttpServer()
         self.server.name = config.serverName
         self.server.middleware.append { [unowned self] request, header in
-            logger.d("Request \(request.id) \(request.method) \(request.path) from \(request.clientIP ?? "")")
+            logger.i("Request \(request.id) \(request.method) \(request.path) from \(request.clientIP ?? "")")
             request.onFinished { [unowned self] summary in
-                logger.d("Request \(summary.requestID) finished with \(summary.responseCode) [\(summary.responseSize)] in \(String(format: "%.3f", summary.durationInSeconds)) seconds")
+                logger.i("Request \(summary.requestID) finished with \(summary.responseCode) [\(summary.responseSize)] in \(String(format: "%.3f", summary.durationInSeconds)) seconds")
             }
             return nil
         }
