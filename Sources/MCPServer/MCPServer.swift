@@ -13,9 +13,9 @@ public final class MCPServer {
         self.server = server ?? HttpServer()
         self.server.name = config.serverName
         self.server.middleware.append { [unowned self] request, header in
-            logger.i("Request \(request.id) \(request.method) \(request.path) from \(request.clientIP ?? "")")
+            logger.d("Request \(request.id) \(request.method) \(request.path) from \(request.clientIP ?? "")")
             request.onFinished { [unowned self] summary in
-                logger.i("Request \(summary.requestID) finished with \(summary.responseCode) [\(summary.responseSize)] in \(String(format: "%.3f", summary.durationInSeconds)) seconds")
+                logger.d("Request \(summary.requestID) finished with \(summary.responseCode) [\(summary.responseSize)] in \(String(format: "%.3f", summary.durationInSeconds)) seconds")
             }
             return nil
         }
@@ -28,7 +28,13 @@ public final class MCPServer {
         self.server.post["/mcp"] = { [unowned self] request, _ in
             logger.d("body: \n\(request.body.string?.prettyJSON ?? "nil")")
             let command: Command<NoArguments> = try request.body.decode()
-            logger.i("command: \(command.method) \(command.params?.name ?? "")")
+            
+            if command.method.hasPrefix("notifications/") {
+                logger.d("notification: \(command.method)")
+                return .accepted(nil)
+            }
+            
+            logger.d("command: \(command.method) \(command.params?.name ?? "")")
             
             switch command.method {
             case "initialize":
@@ -36,7 +42,7 @@ public final class MCPServer {
                 logger.d("response: \(response.json ?? "nil")")
                 return .ok(.json(response))
             case "notifications/initialized":
-                return .ok(.text(""))
+                return .accepted(nil)
             case "tools/list":
                 let response = mcp.list(id: command.id.or(0))
                 logger.d("response: \(response.json ?? "nil")")
@@ -51,7 +57,8 @@ public final class MCPServer {
             default:
                 break
             }
-            return .internalServerError(nil)
+            return .ok(.json(MCPError(jsonrpc: "2.0", id: command.id,
+                                      error: .init(code: -32601, message: "Method not found"))))
         }
     }
 }
